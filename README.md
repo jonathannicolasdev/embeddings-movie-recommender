@@ -12,6 +12,7 @@
 <h3 align="center">Pick one of 16 movies. It finds the ones with the most similar story.</h3>
 
 <p align="center">
+  <a href="https://jonathannicolasdev.github.io/embeddings-movie-recommender/"><b>🌌 Try the live app</b></a> ·
   <a href="embeddings.ipynb"><b>📓 View the notebook</b></a> ·
   <a href="#-run-it-yourself"><b>🚀 Run it yourself</b></a> ·
   <a href="#-how-it-works"><b>🧠 How it works</b></a>
@@ -32,6 +33,12 @@ recommend("The Godfather")
 | 🥉 | **Get Out** | 0.310 | 🟪🟪🟪⬜⬜⬜⬜⬜⬜⬜ |
 
 It has no genres, ratings or viewing history. It only compares what each one-line description **means**.
+
+## 🌌 The web app
+
+**[Try it live](https://jonathannicolasdev.github.io/embeddings-movie-recommender/)**: describe a story in your own words, or pick a movie, and see the matches on a star map. The closer a movie is to the middle, the more similar its story.
+
+It's built with React and runs the notebook's model **inside your browser** using Transformers.js. There's no server, and what you type stays on your device. It uses a compressed version of the model, so scores can differ slightly from the notebook.
 
 ## 🧠 How it works
 
@@ -81,6 +88,16 @@ jupyter lab embeddings.ipynb
 
 Skip the first cell, then run the rest in order. The first run downloads the model (about 91 MB).
 
+**The web app** (Node.js 22.12 or newer):
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Changed the movies in the notebook? Run `python3 scripts/sync_movies.py` from the project folder to copy them into the app.
+
 <details>
 <summary><b>Using an Intel Mac?</b></summary>
 <br>
@@ -91,7 +108,7 @@ Current PyTorch releases don't support Intel Macs, so use the Colab option inste
 
 ## 🛠️ Built with
 
-[Sentence Transformers](https://www.sbert.net/) · [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [JupyterLab](https://jupyter.org/)
+[Sentence Transformers](https://www.sbert.net/) · [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [JupyterLab](https://jupyter.org/) · [React](https://react.dev/) · [Vite](https://vite.dev/) · [Transformers.js](https://huggingface.co/docs/transformers.js)
 
 ---
 

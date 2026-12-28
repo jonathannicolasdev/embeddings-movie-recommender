@@ -1,0 +1,123 @@
+:root {
+  --night: #1d1238;
+  --dusk: #2d1d52;
+  --line: #57437f;
+  --mist: #bfb2dc;
+  --light: #f6f1ff;
+  --gold: #ffd166;
+  --mint: #5ee6c5;
+  color-scheme: dark;
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  background: var(--night);
+  color: var(--light);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+main {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  gap: 24px 48px;
+  max-width: 1360px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 40px 24px;
+  grid-template-rows: 1fr auto;
+}
+h1 { margin: 0 0 28px; font-size: clamp(2rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+label { display: block; margin-bottom: 6px; color: var(--mist); }
+button, textarea, select { font: inherit; color: inherit; }
+textarea, select {
+  width: 100%;
+  padding: 11px 13px;
+  background: var(--dusk);
+  border: 1px solid #8d79b8;
+  border-radius: 6px;
+}
+textarea { display: block; resize: vertical; }
+textarea::placeholder { color: #a797c8; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+form { margin-bottom: 22px; }
+form button, [role="alert"] button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 650;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+form button:disabled { background: var(--line); color: var(--mist); cursor: default; }
+[role="alert"] { margin-top: 10px; color: #ffb3c9; }
+
+.results { margin-top: 30px; }
+.results ol { margin: 0; padding: 0; list-style: none; }
+.results li + li { border-top: 1px solid var(--line); }
+.results li button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  width: 100%;
+  padding: 12px 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.results strong { font-size: 1.15rem; font-weight: 650; color: var(--mint); }
+.results li button:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.score { font-variant-numeric: tabular-nums; }
+.description { grid-column: 1 / -1; color: var(--mist); font-size: 0.95rem; }
+
+.loading p { color: var(--mist); font-size: 0.95rem; }
+progress { width: 100%; height: 8px; margin: 2px 0 8px; accent-color: var(--gold); }
+
+.sky { align-self: center; }
+.map { display: block; width: 100%; max-height: 82vh; overflow: visible; }
+.key { max-width: 62ch; margin: 12px auto 0; color: var(--mist); font-size: 0.95rem; text-align: center; }
+.ring { fill: none; stroke: var(--line); }
+.ring-label { fill: var(--mist); font-size: 14px; stroke: var(--night); stroke-width: 8px; paint-order: stroke; }
+.star { cursor: pointer; outline: none; transition: transform 700ms cubic-bezier(0.3, 0.8, 0.3, 1); }
+.star .hit { fill: transparent; }
+.star .dot { fill: #a797c8; transition: fill 300ms; }
+.star text, .sun text { font-size: 16px; fill: var(--mist); stroke: var(--night); stroke-width: 5px; paint-order: stroke; }
+.star.near .dot { fill: var(--mint); }
+.star.near text { fill: var(--light); font-size: 18px; font-weight: 650; }
+.star:hover .dot, .star:focus-visible .dot { fill: var(--light); }
+.star:hover text { fill: var(--light); }
+.star:focus-visible .hit { stroke: var(--gold); stroke-width: 3px; }
+.sun circle { fill: var(--gold); }
+.sun text { fill: var(--gold); font-size: 20px; font-weight: 700; }
+.waiting .star { cursor: default; opacity: 0.45; }
+
+footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--mist);
+}
+footer p { margin-right: auto; }
+a { color: var(--light); text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 28px 20px; }
+}
+@media (max-width: 600px) {
+  /* Too narrow for every name: show the three closest, larger. */
+  .star:not(.near) text { display: none; }
+  .star.near text { font-size: 27px; stroke-width: 7px; }
+  .sun text { font-size: 28px; }
+  .sun text { transform: translateY(8px); }
+  .ring-label { display: none; }
+  .star .dot { r: 12px; }
+  .star.near .dot { r: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star, .star .dot { transition: none; }
+}
