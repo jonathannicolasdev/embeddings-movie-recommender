@@ -1,70 +1,98 @@
-# Text Embeddings and a Mini Movie Recommender
+<p align="center">
+  <img src="banner.svg" alt="Movie Recommender: finding films by meaning, with text embeddings" width="100%">
+</p>
 
-A beginner-friendly notebook that turns text into vectors, compares texts by meaning, and uses that to recommend movies. It runs locally on a laptop, with no GPU or API key needed.
+<p align="center">
+  <a href="https://colab.research.google.com/github/jonathannicolasdev/embeddings-movie-recommender/blob/main/embeddings.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter Notebook">
+  <img src="https://img.shields.io/badge/GPU-not_needed-2ea44f" alt="No GPU needed">
+</p>
 
-**[Open the notebook](embeddings.ipynb)**
+<h3 align="center">Pick one of 16 movies. It finds the ones with the most similar story.</h3>
 
-## How it works
+<p align="center">
+  <a href="embeddings.ipynb"><b>📓 View the notebook</b></a> ·
+  <a href="#-run-it-yourself"><b>🚀 Run it yourself</b></a> ·
+  <a href="#-how-it-works"><b>🧠 How it works</b></a>
+</p>
 
-```mermaid
-flowchart LR
-    A[Movie descriptions] --> B[Embedding model<br/>all-MiniLM-L6-v2]
-    B --> C[One vector per movie<br/>384 numbers each]
-    D[A movie you like] --> E[Cosine similarity]
-    C --> E
-    E --> F[Top 3 matches]
-```
+---
 
-An embedding model converts text into a fixed-length list of numbers. Texts with similar meanings get similar numbers, so comparing meaning becomes comparing vectors.
-
-## Part 1: Comparing sentences
-
-Each sentence is scored against the question **"What animals make good pets?"**
-
-| Sentence about | Similarity |
-|---|---|
-| Dogs | 0.482 |
-| Cats | 0.395 |
-| The Milky Way | 0.003 |
-
-The dog sentence actually says dogs are *not* loyal and friendly, but it still scores highest. Embeddings capture topic well and often miss negation.
-
-## Part 2: Recommending movies
-
-The recommender embeds 16 one-line movie descriptions, then ranks them by similarity to a movie you choose.
+## 🍿 See it in action
 
 ```python
 recommend("The Godfather")
 ```
 
-| Recommendation | Similarity |
-|---|---|
-| Parasite | 0.511 |
-| Goodfellas | 0.383 |
-| Get Out | 0.310 |
+| | Recommendation | Similarity | |
+|:-:|---|:-:|---|
+| 🥇 | **Parasite** | 0.511 | 🟪🟪🟪🟪🟪⬜⬜⬜⬜⬜ |
+| 🥈 | **Goodfellas** | 0.383 | 🟪🟪🟪🟪⬜⬜⬜⬜⬜⬜ |
+| 🥉 | **Get Out** | 0.310 | 🟪🟪🟪⬜⬜⬜⬜⬜⬜⬜ |
 
-## Run it yourself
+It has no genres, ratings or viewing history. It only compares what each one-line description **means**.
 
-You need Python 3.11 or newer. These commands are for macOS and Linux. Run them from this project's folder:
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+    A["🎬 16 movie<br/>descriptions"] --> B["🤖 Embedding<br/>model"]
+    B --> C["🔢 384 numbers<br/>per movie"]
+    D["❤️ A movie<br/>you like"] --> E["📐 Cosine<br/>similarity"]
+    C --> E
+    E --> F["🍿 Top 3<br/>matches"]
+    style B fill:#6d4aff,color:#fff,stroke:#6d4aff
+    style E fill:#c2185b,color:#fff,stroke:#c2185b
+    style F fill:#ffd166,color:#222,stroke:#ffd166
+```
+
+An embedding model turns text into a list of numbers. Texts with similar meanings get similar numbers, so comparing meaning becomes comparing numbers.
+
+## 🐶 The model that missed the word "not"
+
+The notebook starts with a smaller test: which sentence best matches **"What animals make good pets?"**
+
+| Sentence | Similarity |
+|---|:-:|
+| 🐶 Dogs are **not** loyal and friendly domestic animals | **0.482** |
+| 🐱 Cats are independent and curious creatures | 0.395 |
+| 🌌 The Milky Way contains over 200 billion stars | 0.003 |
+
+The top match says dogs are *not* friendly.
+
+> [!NOTE]
+> Embeddings are good at spotting **topic** and often miss **negation**. A high score means "about the same thing", not "agrees with you".
+
+## 🚀 Run it yourself
+
+**In your browser:** click the **Open in Colab** badge at the top of this page.
+
+**On your computer** (macOS or Linux, Python 3.11+):
 
 ```bash
+git clone https://github.com/jonathannicolasdev/embeddings-movie-recommender.git
+cd embeddings-movie-recommender
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 jupyter lab embeddings.ipynb
 ```
 
-Skip the first cell, since the packages are already installed, then run the rest in order. The first run downloads the model (about 91 MB).
+Skip the first cell, then run the rest in order. The first run downloads the model (about 91 MB).
 
-**Intel Macs:** current PyTorch releases don't support them, so the newest package versions won't install.
+<details>
+<summary><b>Using an Intel Mac?</b></summary>
+<br>
 
-## Limitations
+Current PyTorch releases don't support Intel Macs, so use the Colab option instead.
 
-- Recommendations depend only on the short descriptions, not on genre, ratings or viewing history.
-- With 16 movies, some matches are loose. Low scores mean "closest available", not "similar".
+</details>
 
-## Built with
+## 🛠️ Built with
 
-- [Sentence Transformers](https://www.sbert.net/)
-- [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
-- [JupyterLab](https://jupyter.org/)
+[Sentence Transformers](https://www.sbert.net/) · [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [JupyterLab](https://jupyter.org/)
+
+---
+
+<p align="center">Made by <a href="https://github.com/jonathannicolasdev"><b>Jonathan Nicolas</b></a></p>
