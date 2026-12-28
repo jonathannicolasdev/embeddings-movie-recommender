@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/GPU-not_needed-2ea44f" alt="No GPU needed">
 </p>
 
-<h3 align="center">Pick one of 16 movies. It finds the ones with the most similar story.</h3>
+<h3 align="center">Describe a story. See which movies come closest in meaning.</h3>
 
 <p align="center">
   <a href="https://jonathannicolasdev.github.io/embeddings-movie-recommender/"><b>🌌 Try the live app</b></a> ·
@@ -20,7 +20,46 @@
 
 ---
 
-## 🍿 See it in action
+<p align="center">
+  <a href="https://jonathannicolasdev.github.io/embeddings-movie-recommender/"><img src="screenshots/describe-a-story.png" alt="The web app: a story idea on the left, and a star map of movies on the right with the idea in the middle" width="100%"></a>
+</p>
+
+## 🌌 Take a tour
+
+### 1. Describe a story
+
+Type what you're in the mood for, like *"Robots who start to feel human"*. Your idea goes in the middle of the map, and every movie moves closer or further away depending on how similar its story is. The three closest light up in green.
+
+### 2. Or start from a movie
+
+Pick a movie from the list, or select any star, to put it in the middle.
+
+<p align="center">
+  <img src="screenshots/pick-a-movie.png" alt="The web app with The Godfather in the middle of the star map" width="100%">
+</p>
+
+### 3. Take it with you
+
+<table>
+<tr>
+<td width="38%"><img src="screenshots/phone.png" alt="The web app on a phone-sized screen"></td>
+<td>
+
+**It works on phones too.**
+
+The model runs **inside your browser** using Transformers.js. There's no server, and what you type stays on your device.
+
+The first visit downloads about 30 MB. After that, your browser usually keeps it.
+
+**[Try it live](https://jonathannicolasdev.github.io/embeddings-movie-recommender/)**
+
+</td>
+</tr>
+</table>
+
+## 📓 The notebook behind it
+
+The same idea in a few lines of Python:
 
 ```python
 recommend("The Godfather")
@@ -32,13 +71,7 @@ recommend("The Godfather")
 | 🥈 | **Goodfellas** | 0.383 | 🟪🟪🟪🟪⬜⬜⬜⬜⬜⬜ |
 | 🥉 | **Get Out** | 0.310 | 🟪🟪🟪⬜⬜⬜⬜⬜⬜⬜ |
 
-It has no genres, ratings or viewing history. It only compares what each one-line description **means**.
-
-## 🌌 The web app
-
-**[Try it live](https://jonathannicolasdev.github.io/embeddings-movie-recommender/)**: describe a story in your own words, or pick a movie, and see the matches on a star map. The closer a movie is to the middle, the more similar its story.
-
-It's built with React and runs the notebook's model **inside your browser** using Transformers.js. There's no server, and what you type stays on your device. It uses a compressed version of the model, so scores can differ slightly from the notebook.
+It has no genres, ratings or viewing history. It only compares what each one-line description **means**. The web app uses a compressed version of the model, so its scores can differ slightly.
 
 ## 🧠 How it works
 
